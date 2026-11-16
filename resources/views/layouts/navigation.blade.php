@@ -21,6 +21,16 @@
                             {{ __('Usuarios') }}
                         </x-nav-link>
                     @endcan
+
+                    @can('manage-catalogs')
+                        <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')">
+                            {{ __('Categorías') }}
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('locations.index')" :active="request()->routeIs('locations.*')">
+                            {{ __('Ubicaciones') }}
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 
@@ -80,6 +90,16 @@
             @can('manage-users')
                 <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
                     {{ __('Usuarios') }}
+                </x-responsive-nav-link>
+            @endcan
+
+            @can('manage-catalogs')
+                <x-responsive-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')">
+                    {{ __('Categorías') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('locations.index')" :active="request()->routeIs('locations.*')">
+                    {{ __('Ubicaciones') }}
                 </x-responsive-nav-link>
             @endcan
         </div>
